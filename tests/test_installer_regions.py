@@ -34,7 +34,7 @@ class InstallerRegions(unittest.TestCase):
             env.pop('RIOT_GUEST_HOME', None)
             for region, expected in [('lan', 'la1'), ('las', 'la2'), ('oce', 'oc1'),
                                      ('la1', 'la1'), ('la2', 'la2'), ('oc1', 'oc1'),
-                                     ('euw', 'euw')]:
+                                     ('euw', 'euw'), ('sg2', 'sg2'), ('vn2', 'vn2')]:
                 with self.subTest(region=region):
                     log.unlink(missing_ok=True)
                     result = subprocess.run(['sh', str(root / 'scripts/installer.sh'), region],

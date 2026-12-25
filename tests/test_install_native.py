@@ -12,7 +12,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / 'scripts/install-native.sh'
-REGION_CODES = ('EUW', 'EUNE', 'NA', 'BR', 'KR', 'JP', 'OCE', 'LAN', 'LAS', 'TR', 'RU', 'SG2')
+REGION_CODES = ('EUW', 'EUNE', 'NA', 'BR', 'KR', 'JP', 'OCE', 'LAN', 'LAS', 'TR', 'RU', 'SG2', 'VN2')
 
 
 def installer_env(**extra):
@@ -338,7 +338,7 @@ class LocaleDetectionTests(unittest.TestCase):
         cases = {
             'pt_BR': 'BR', 'en_US': 'NA', 'en_CA': 'NA', 'en_GB': 'EUW',
             'es_MX': 'LAN', 'es_AR': 'LAS', 'ko_KR': 'KR', 'ja_JP': 'JP',
-            'tr_TR': 'TR', 'ru_RU': 'RU', 'en_AU': 'OCE', 'pl_PL': 'EUNE',
+            'tr_TR': 'TR', 'ru_RU': 'RU', 'en_AU': 'OCE', 'pl_PL': 'EUNE', 'vi_VN': 'VN2',
             'de_DE': 'EUW', 'xx_ZZ': 'EUW',
         }
         snippet = 'source "$INSTALLER"\n' + '\n'.join(
@@ -355,6 +355,7 @@ class LocaleDetectionTests(unittest.TestCase):
             '[[ $(region_for_country CA) == NA ]] || exit 9\n'
             '[[ $(region_for_country PL) == EUNE ]] || exit 9\n'
             '[[ $(region_for_country SG) == SG2 ]] || exit 9\n'
+            '[[ $(region_for_country VN) == VN2 ]] || exit 9\n'
         )
         result = run_sourced(snippet)
         self.assertEqual(result.returncode, 0, result.stderr)
